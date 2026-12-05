@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تمرين كتابة الأكواد</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b1f24;--mute:#667085;--line:#d8dce3;--ok:#14803c;--okbg:#e3f6ea;--bad:#c62828;--badbg:#fde8e8;--acc:#2f5bea;--code:#f0f2f6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151a;--card:#1b2028;--ink:#e8ebf0;--mute:#9aa4b2;--line:#2e3542;--ok:#4ade80;--okbg:#12301f;--bad:#ff8a80;--badbg:#3a1a1a;--acc:#7c9cff;--code:#10141a}}
+:root[data-theme="dark"]{--bg:#12151a;--card:#1b2028;--ink:#e8ebf0;--mute:#9aa4b2;--line:#2e3542;--ok:#4ade80;--okbg:#12301f;--bad:#ff8a80;--badbg:#3a1a1a;--acc:#7c9cff;--code:#10141a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:8px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+label{display:block;font-weight:600;margin-bottom:6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:8px;font:inherit;cursor:pointer}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+textarea{width:100%;min-height:150px;direction:ltr;text-align:left;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--code);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical;tab-size:2}
+textarea.hide{filter:blur(6px)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{border:0;background:var(--acc);color:#fff;padding:10px 18px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:400}
+.opt{font-size:.9rem;color:var(--mute);display:flex;gap:5px;align-items:center}
+#res{display:none}
+.verdict{display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;font-weight:700;font-size:1.15rem}
+.verdict.ok{background:var(--okbg);color:var(--ok)}
+.verdict.bad{background:var(--badbg);color:var(--bad)}
+.verdict .ic{font-size:2.2rem;line-height:1}
+.verdict small{display:block;font-weight:400;font-size:.9rem}
+.diff{margin-top:10px;direction:ltr;text-align:left;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}
+.ln{display:flex;gap:8px;padding:2px 6px;border-radius:4px;white-space:pre}
+.ln .n{color:var(--mute);min-width:26px;text-align:right}
+.ln.ok{color:var(--ok)}
+.ln.miss{background:var(--badbg)}
+.ln.extra{background:var(--badbg);opacity:.9}
+.ln.wrong{background:var(--badbg)}
+.note{direction:rtl;text-align:right;font:13px/1.5 "Segoe UI",Tahoma,sans-serif;color:var(--bad);padding:0 6px 4px 6px}
+mark{background:var(--bad);color:var(--card);border-radius:3px;padding:0 2px}
+.tag{font-size:.75rem;padding:0 6px;border-radius:4px;background:var(--bad);color:var(--card);align-self:center}
+#runCard{display:none}
+footer{text-align:center;direction:ltr;color:var(--mute);font-size:.9rem;padding:14px 0 6px}
+#frame{display:none;width:100%;height:260px;border:1px solid var(--line);border-radius:8px;background:#fff;margin-top:8px}
+#runMsg{color:var(--mute);margin:6px 0 0}
+</style>
+</head>
+<body>
+<main>
+<h1>⌨️ تمرين كتابة الأكواد</h1>
+
+<div class="card">
+  <label>اختار اللغة</label>
+  <div class="tabs" id="tabs"></div>
+</div>
+
+<div class="card">
+  <label for="ref">1) الكود الأصلي (الصق كودك أو استخدم المثال)</label>
+  <textarea id="ref" spellcheck="false"></textarea>
+  <div class="row">
+    <button class="btn alt" id="hideBtn">إخفاء الكود للتدريب من الذاكرة</button>
+    <button class="btn alt" id="sampleBtn">مثال تاني</button>
+  </div>
+</div>
+
+<div class="card">
+  <label for="me">2) اكتب الكود هنا</label>
+  <textarea id="me" spellcheck="false" placeholder="اكتب الكود بتاعك..."></textarea>
+  <div class="row">
+    <button class="btn" id="chk">تحقق</button>
+    <button class="btn" id="run" style="background:var(--ok);color:var(--card)">▶ تشغيل</button>
+    <button class="btn alt" id="clr">مسح</button>
+    <label class="opt"><input type="checkbox" id="ws" checked> تجاهل المسافات والأسطر الفاضية</label>
+  </div>
+</div>
+
+<div class="card" id="runCard">
+  <label>نتيجة التشغيل</label>
+  <p id="runMsg"></p>
+  <iframe id="frame" sandbox="allow-scripts" title="result"></iframe>
+</div>
+
+<div class="card" id="res">
+  <div class="verdict" id="verdict"></div>
+  <div class="diff" id="diff"></div>
+</div>
+<footer>Created by Hesham Ibrahim</footer>
+</main>
+
+<script>
+var S={
+html:['<!DOCTYPE html>\n<html>\n<head>\n  <title>صفحتي</title>\n</head>\n<body>\n  <h1>أهلا</h1>\n  <button id="b">اضغط</button>\n</body>\n</html>','<form action="/send">\n  <input type="text" name="user">\n  <input type="submit" value="إرسال">\n</form>'],
+css:['.box {\n  width: 200px;\n  padding: 10px;\n  background: #eee;\n  border-radius: 8px;\n}','.row {\n  display: flex;\n  gap: 8px;\n  justify-content: center;\n}'],
+js:['function sum(a, b) {\n  return a + b;\n}\nconsole.log(sum(2, 3));','const nums = [1, 2, 3];\nconst doubled = nums.map(n => n * 2);\nfor (const d of doubled) {\n  console.log(d);\n}'],
+cpp:['#include <iostream>\nusing namespace std;\n\nint main() {\n  cout << "Hello" << endl;\n  return 0;\n}','#include <iostream>\nusing namespace std;\n\nint main() {\n  for (int i = 0; i < 3; i++) {\n    cout << i << endl;\n  }\n  return 0;\n}'],
+py:['def greet(name):\n    print("Hello", name)\n\ngreet("Ali")','nums = [1, 2, 3]\nfor n in nums:\n    if n % 2 == 0:\n        print(n, "even")\n    else:\n        print(n, "odd")']
+};
+var N={html:'HTML',css:'CSS',js:'JavaScript',cpp:'C++',py:'Python'};
+var lang='html',idx=0;
+var $=function(i){return document.getElementById(i)};
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function tabs(){
+  $('tabs').innerHTML='';
+  Object.keys(N).forEach(function(k){
+    var b=document.createElement('button');b.textContent=N[k];
+    if(k===lang)b.className='on';
+    b.onclick=function(){lang=k;idx=0;$('ws').checked=(k!=='py');load();tabs()};
+    $('tabs').appendChild(b);
+  });
+}
+function load(){$('ref').value=S[lang][idx];$('me').value='';$('res').style.display='none';$('runCard').style.display='none'}
+$('sampleBtn').onclick=function(){idx=(idx+1)%S[lang].length;load()};
+$('hideBtn').onclick=function(){var t=$('ref').classList.toggle('hide');this.textContent=t?'إظهار الكود':'إخفاء الكود للتدريب من الذاكرة'};
+$('clr').onclick=function(){$('me').value='';$('res').style.display='none';$('runCard').style.display='none'};
+document.querySelectorAll('textarea').forEach(function(t){
+  t.addEventListener('keydown',function(e){
+    if(e.key==='Tab'){e.preventDefault();var s=t.selectionStart;t.value=t.value.slice(0,s)+'  '+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=s+2}
+  });
+});
+function prep(txt,ig){
+  var out=[];
+  txt.replace(/\r/g,'').split('\n').forEach(function(l,i){
+    var k=ig?l.trim().replace(/\s+/g,' '):l.replace(/\s+$/,'');
+    if(ig&&k==='')return;
+    out.push({raw:l,key:k});
+  });
+  return out;
+}
+function pair(a,b){
+  var p=0;while(p<a.length&&p<b.length&&a[p]===b[p])p++;
+  var s=0;while(s<a.length-p&&s<b.length-p&&a[a.length-1-s]===b[b.length-1-s])s++;
+  return[esc(a.slice(0,p))+'<mark>'+esc(a.slice(p,a.length-s)||'␣')+'</mark>'+esc(a.slice(a.length-s)),
+         esc(b.slice(0,p))+'<mark>'+esc(b.slice(p,b.length-s)||'␣')+'</mark>'+esc(b.slice(b.length-s))];
+}
+function check(){
+  var ig=$('ws').checked;
+  var A=prep($('ref').value,ig),B=prep($('me').value,ig);
+  var n=A.length,m=B.length,i,j;
+  var L=[];for(i=0;i<=n;i++){L.push(new Array(m+1).fill(0))}
+  for(i=n-1;i>=0;i--)for(j=m-1;j>=0;j--)
+    L[i][j]=A[i].key===B[j].key?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  var ops=[];i=0;j=0;
+  while(i<n&&j<m){
+    if(A[i].key===B[j].key){ops.push(['ok',i,j]);i++;j++}
+    else if(L[i+1][j]>=L[i][j+1]){ops.push(['del',i,-1]);i++}
+    else{ops.push(['ins',-1,j]);j++}
+  }
+  while(i<n){ops.push(['del',i,-1]);i++}
+  while(j<m){ops.push(['ins',-1,j]);j++}
+  var html='',errs=0,k=0,okc=0;
+  while(k<ops.length){
+    var o=ops[k];
+    if(o[0]==='ok'){okc++;html+='<div class="ln ok"><span class="n">'+(o[1]+1)+'</span>✓ '+esc(A[o[1]].raw)+'</div>';k++;continue}
+    var dels=[],inss=[];
+    while(k<ops.length&&ops[k][0]!=='ok'){(ops[k][0]==='del'?dels:inss).push(ops[k]);k++}
+    var c=Math.min(dels.length,inss.length),t;
+    for(t=0;t<c;t++){
+      errs++;
+      var d=pair(A[dels[t][1]].key,B[inss[t][2]].key);
+      html+='<div class="note">❌ السطر '+(dels[t][1]+1)+' فيه غلط:</div>'+
+        '<div class="ln wrong"><span class="tag">المطلوب</span>'+d[0]+'</div>'+
+        '<div class="ln wrong"><span class="tag">كتبت</span>'+d[1]+'</div>';
+    }
+    for(t=c;t<dels.length;t++){
+      errs++;
+      html+='<div class="note">❌ سطر ناقص (رقم '+(dels[t][1]+1)+'):</div><div class="ln miss"><span class="n">−</span>'+esc(A[dels[t][1]].raw)+'</div>';
+    }
+    for(t=c;t<inss.length;t++){
+      errs++;
+      html+='<div class="note">❌ سطر زيادة مش موجود في الأصل:</div><div class="ln extra"><span class="n">+</span>'+esc(B[inss[t][2]].raw)+'</div>';
+    }
+  }
+  var v=$('verdict');
+  if(!m){v.className='verdict bad';v.innerHTML='<span class="ic">❌</span><div>لسه مكتبتش حاجة</div>'}
+  else if(errs===0){v.className='verdict ok';v.innerHTML='<span class="ic">✅</span><div>الكود صح!<small>كل الأسطر ('+n+') مطابقة</small></div>';html=''}
+  else{v.className='verdict bad';v.innerHTML='<span class="ic">❌</span><div>الكود غلط<small>'+okc+' من '+n+' سطر صح — '+errs+' مشكلة</small></div>'}
+  $('diff').innerHTML=html;
+  $('res').style.display='block';
+  $('res').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function run(){
+  var code=$('me').value,card=$('runCard'),fr=$('frame'),msg=$('runMsg'),doc;
+  card.style.display='block';
+  if(!code.trim()){msg.textContent='اكتب كود الأول وبعدين شغّله.';fr.style.display='none';return}
+  if(lang==='py'||lang==='cpp'){
+    msg.textContent='تشغيل '+N[lang]+' مش متاح هنا، لأن الصفحة مبتقدرش تحمّل مفسّر أو كومبايلر. شغّله على جهازك أو في موقع كومبايلر أونلاين، وارجع هنا اتأكد إنه مطابق للأصل.';
+    fr.style.display='none';return;
+  }
+  msg.textContent='';fr.style.display='block';
+  if(lang==='html'){doc=code}
+  else if(lang==='css'){
+    doc='<!DOCTYPE html><meta charset=utf-8><style>'+code+'</style><body><h1>عنوان</h1><p>فقرة تجريبية</p><button>زرار</button><div class="box">box</div><div class="row"><div class="box">1</div><div class="box">2</div><div class="box">3</div></div>';
+  }else{
+    var safe=code.replace(/<\/script/gi,'<\\/script');
+    doc='<!DOCTYPE html><meta charset=utf-8><body style="font:14px monospace;margin:8px;color:#111"><pre id=o style="margin:0;white-space:pre-wrap"></pre>'+
+    '<script>var o=document.getElementById("o");function w(a){o.textContent+=Array.prototype.map.call(a,function(x){try{return typeof x==="object"?JSON.stringify(x):String(x)}catch(e){return String(x)}}).join(" ")+"\\n"}console.log=function(){w(arguments)};console.error=function(){w(["خطأ:"].concat([].slice.call(arguments)))};window.onerror=function(m,s,l){o.textContent+="❌ خطأ: "+m+" (سطر "+l+")\\n"};window.addEventListener("load",function(){if(!o.textContent)o.textContent="(الكود اشتغل ومفيش حاجة اتطبعت)"});<\/script>'+
+    '<script>'+safe+'<\/script>';
+  }
+  fr.srcdoc=doc;
+  card.scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('run').onclick=run;
+$('chk').onclick=check;
+tabs();load();
+</script>
+</body>
+</html>
